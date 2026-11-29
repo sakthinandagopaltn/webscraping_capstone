@@ -7,7 +7,6 @@ CLEAN_CSV = 'data/clean_weather.csv'
 
 
 def extract_number(series):
-    """Pull the first number out of text like '52 °F' or '65%'. Bad values become missing."""
     text = series.astype('string')  # keeps missing values missing
     numbers = text.str.extract(r'(-?\d+(?:\.\d+)?)')[0]
     return pd.to_numeric(numbers, errors='coerce').astype(float)
