@@ -1,52 +1,27 @@
-# webscraping_capstone
-Web Scraping Capstone Code The Dream
-This project scrapes current weather information from timeanddate.com using Selenium, cleans it with pandas, and saves the results to CSV files. Later stages will store the data in SQLite and show it in a Streamlit dashboard.
+Weather Web Scraping Capstone
 
-What it does so far
+This project scrapes current weather data from timeanddate.com using Selenium, cleans it with pandas, and saves it to CSV files and a SQLite database. A Streamlit dashboard will be added in a later stage.
 
-Step 1. search_city.py uses the Weather in Any City search on the site to find Cary, North Carolina. It scrapes the temperature, conditions, visibility, pressure, humidity and dew point. The output is saved to data/raw_cary.csv.
+What the project does
 
-Step 2. clean_weather.py loads the raw CSV into a pandas DataFrame, removes missing and duplicate rows, converts text values to numbers (for example 52 F becomes 52.0), and splits the search query into city and state. The output is saved to data/clean_cary.csv. The script prints the data before and after cleaning.
+Scraping (scraper.py). Opens the Weather Around The World page and collects two datasets. The first is the Local Time and Weather in Capitals table, which is reached by clicking the Capitals link. For each capital it collects the city, country, local time, conditions, temperature, scrape time and page link. The second is a city search. It types Raleigh into the search box, opens the Raleigh, North Carolina result, and collects temperature, conditions, visibility, pressure, humidity and dew point. Page loading uses retries with increasing wait times. Missing elements are handled by returning blank values instead of stopping the program. Raw data is saved to CSV files.
 
-Setup
+Cleaning (clean_data.py). Loads each raw CSV into a pandas DataFrame and prints the data before and after cleaning, including shape, missing values and data types. It converts blank values to true missing values, removes duplicate rows, drops rows with no temperature or an invalid temperature unit, converts temperatures to both Fahrenheit and Celsius, turns text such as 69% into numbers, splits the search query into city and state, and tidies country names. Cities that have no weather data on the site are removed during cleaning. The clean data is saved to CSV files.
 
-You need Python 3.9 or newer and Google Chrome installed.
+Database (main.py). Loads each of the four CSV files into its own table in a SQLite database named weather.db.
 
-Clone the repository:
-git clone https://github.com/sakthinandagopaltn/webscraping_capstone.git
+Output files
 
-Go into the project folder:
-cd webscraping_capstone
+raw_capitals.csv and raw_raleigh.csv hold the raw scraped data.
+clean_capitals.csv and clean_raleigh.csv hold the cleaned data.
+weather.db holds four tables: raw_capitals, raw_raleigh, clean_capitals and clean_raleigh.
 
-Create a virtual environment:
-python3 -m venv venv
-
-Activate it. On Mac or Linux:
-source venv/bin/activate
-
-On Windows:
-venv\Scripts\activate
-
-Install the dependencies:
-pip install -r requirements.txt
-
-How to run
-
-Run the scraper first. It writes data/raw_cary.csv:
-python search_city.py
-
-Then run the cleaning script. It writes data/clean_cary.csv:
-python clean_weather.py
-
-A Chrome window opens while the scraper runs. The ChromeDriver is downloaded automatically by webdriver-manager.
+Each run replaces the CSV files and rebuilds the database tables from the new data.
 
 Project structure
 
-search_city.py is the Selenium scraper.
-clean_weather.py handles cleaning and transformation.
+scraper.py contains the Selenium scraping code.
+clean_data.py contains the cleaning and transformation code.
+main.py runs the full project and loads the database.
 requirements.txt lists the dependencies.
-data folder holds the raw and clean CSV files.
-
-Notes on scraping
-
-Requests are spaced out with pauses, and each page is loaded only once per run. Check the site's robots.txt file and terms of use before scraping.
+README.md describes the project.
