@@ -10,6 +10,10 @@ Cleaning (clean_data.py). Loads each raw CSV into a pandas DataFrame and prints 
 
 Database (main.py). Loads each of the four CSV files into its own table in a SQLite database named weather.db.
 
+For the Database section:
+
+The database also contains a view named temperature_bands, which uses a SQL GROUP BY to count the cleaned capitals in four temperature ranges (below freezing, cool, warm and hot) and gives the average Fahrenheit temperature for each range.
+
 Output files
 
 raw_capitals.csv and raw_raleigh.csv hold the raw scraped data.
@@ -25,3 +29,4 @@ clean_data.py contains the cleaning and transformation code.
 main.py runs the full project and loads the database.
 requirements.txt lists the dependencies.
 README.md describes the project.
+
