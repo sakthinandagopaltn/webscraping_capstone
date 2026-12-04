@@ -48,6 +48,39 @@ def load_csvs_to_database(tables):
         conn.close()
 
 
+def create_summary_views():
+    conn = sqlite3.connect(DB_PATH)
+
+    try:
+        conn.execute('DROP VIEW IF EXISTS temperature_bands')
+        conn.execute(
+            """
+            CREATE VIEW temperature_bands AS
+            SELECT CASE
+                       WHEN temp_f < 32 THEN '1. Below freezing'
+                       WHEN temp_f < 60 THEN '2. Cool'
+                       WHEN temp_f < 80 THEN '3. Warm'
+                       ELSE '4. Hot'
+                   END AS band,
+                   COUNT(*) AS cities,
+                   ROUND(AVG(temp_f), 1) AS avg_temp_f
+            FROM clean_capitals
+            GROUP BY band
+            ORDER BY band
+            """
+        )
+        conn.commit()
+
+        print('\nTemperature bands:')
+        print(
+            pd.read_sql_query(
+                'SELECT * FROM temperature_bands', conn
+            ).to_string(index=False)
+        )
+
+    finally:
+        conn.close()
+
 # Run the complete project
 
 def main():
@@ -65,7 +98,7 @@ def main():
         'clean_capitals': os.path.join(BASE_DIR, 'clean_capitals.csv'),
         'clean_raleigh': os.path.join(BASE_DIR, 'clean_raleigh.csv')
     })
-
+    create_summary_views()
 
 if __name__ == '__main__':
     main()
