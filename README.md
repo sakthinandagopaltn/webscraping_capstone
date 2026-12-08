@@ -42,3 +42,9 @@ README.md describes the project.
 
 The dashboard opens in your browser at http://localhost:8501. If weather.db is missing, run main.py first.
 otherwise use service url- https://weather-capitals-city.streamlit.app/
+
+Dashboard Screenshot
+
+![Dashboard1](dashboard_screenshots/dashboard_1.png)
+![Dashboard2](dashboard_screenshots/dashboard_2.png)
+![Dashboard3](dashboard_screenshots/dashboard_3.png)
