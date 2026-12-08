@@ -1,0 +1,2 @@
+query,url,temperature,conditions,visibility,pressure,humidity,dew_point,scraped_at
+"Raleigh, North Carolina",https://www.timeanddate.com/weather/usa/raleigh,46 °F,Passing clouds.,10 mi,"30.27 ""Hg",73%,38 °F,2026-12-01T19:29:23
