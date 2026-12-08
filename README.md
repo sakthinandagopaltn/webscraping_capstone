@@ -41,3 +41,4 @@ clean_capitals.csv and clean_raleigh.csv hold the cleaned data.
 README.md describes the project.
 
 The dashboard opens in your browser at http://localhost:8501. If weather.db is missing, run main.py first.
+otherwise use service url- https://weather-capitals-city.streamlit.app/
