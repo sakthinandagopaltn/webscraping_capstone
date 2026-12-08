@@ -10,8 +10,6 @@ Cleaning (clean_data.py). Loads each raw CSV into a pandas DataFrame and prints 
 
 Database (main.py). Loads each of the four CSV files into its own table in a SQLite database named weather.db.
 
-For the Database section:
-
 The database also contains a view named temperature_bands, which uses a SQL GROUP BY to count the cleaned capitals in four temperature ranges (below freezing, cool, warm and hot) and gives the average Fahrenheit temperature for each range.
 
 Output files
@@ -22,11 +20,24 @@ weather.db holds four tables: raw_capitals, raw_raleigh, clean_capitals and clea
 
 Each run replaces the CSV files and rebuilds the database tables from the new data.
 
+Dependencies
+
+selenium
+webdriver-manager
+pandas
+streamlit
+plotly
+
 Project structure
 
 scraper.py contains the Selenium scraping code.
 clean_data.py contains the cleaning and transformation code.
 main.py runs the full project and loads the database.
 requirements.txt lists the dependencies.
+streamlit_app.py is the dashboard
+weather.db is the SQLite database.
+raw_capitals.csv and raw_raleigh.csv hold the raw scraped data.
+clean_capitals.csv and clean_raleigh.csv hold the cleaned data.
 README.md describes the project.
 
+The dashboard opens in your browser at http://localhost:8501. If weather.db is missing, run main.py first.
